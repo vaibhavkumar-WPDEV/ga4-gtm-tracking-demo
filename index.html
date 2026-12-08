@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversion Tracking Demo | GA4 + Google Tag Manager</title>
+  <meta name="description" content="Live demo of GA4 and Google Tag Manager conversion tracking on a sample local business site: dataLayer events, Consent Mode v2, enhanced conversions, a tracking plan and a sample lead report.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300796b'/%3E%3Cpath d='M9 22V14M16 22V9M23 22v-5' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/FiraSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <div class="title">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 22V14M16 22V9M23 22v-5"/></svg></span>
+        <div>
+          <h1>Conversion tracking demo</h1>
+          <p>GA4 and Google Tag Manager on a sample local business website</p>
+        </div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Demo sections">
+        <button role="tab" id="tab-live" aria-controls="p-live" aria-selected="true" data-tab="live">Live demo</button>
+        <button role="tab" id="tab-plan" aria-controls="p-plan" aria-selected="false" tabindex="-1" data-tab="plan">Tracking plan</button>
+        <button role="tab" id="tab-report" aria-controls="p-report" aria-selected="false" tabindex="-1" data-tab="report">Lead report</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- LIVE DEMO -->
+    <section id="p-live" class="tabpanel" role="tabpanel" aria-labelledby="tab-live">
+      <p class="intro">Try the sample website: accept or reject cookies, call, download the price list, open the chat, send the quote form. Each action pushes an event to the dataLayer, and the tag inspector shows what Google Tag Manager would send to GA4 and Google Ads. <strong>Nothing leaves this page.</strong></p>
+      <div class="split">
+        <div class="browser">
+          <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="url">larkfieldheating.example/ac-repair</span><button class="reload" id="reload" type="button">Reload page</button></div>
+          <div class="frame has-consent">
+          <div class="site" id="site" tabindex="0" aria-label="Sample website">
+            <div class="s-head">
+              <span class="s-logo"><b>Larkfield</b> Heating &amp; Air</span>
+              <a class="s-call" id="call" href="tel:+15550142290">Call (555) 014-2290</a>
+            </div>
+            <div class="s-hero">
+              <h2>Same-day AC repair in Larkfield</h2>
+              <p>Licensed technicians, upfront prices, and a 12-month warranty on every repair.</p>
+              <a class="s-cta" href="#quote" id="toQuote">Get a free quote</a>
+            </div>
+            <div class="s-services">
+              <div><h3>AC repair</h3><p>Most repairs done on the first visit.</p></div>
+              <div><h3>Furnace service</h3><p>Safety check and tune-up before winter.</p></div>
+              <div><h3>Heat pumps</h3><p>Install, repair and yearly maintenance.</p></div>
+            </div>
+            <p class="s-download"><a href="#" id="download">Download our 2026 price list (PDF)</a></p>
+            <form class="s-form" id="quote" novalidate>
+              <h3>Get a free quote</h3>
+              <button type="button" class="fill" id="fill">Fill with sample details</button>
+              <label for="q-name">Name</label>
+              <input id="q-name" name="name" autocomplete="off" required>
+              <label for="q-email">Email</label>
+              <input id="q-email" name="email" type="email" autocomplete="off" required>
+              <label for="q-phone">Phone</label>
+              <input id="q-phone" name="phone" type="tel" autocomplete="off">
+              <label for="q-service">Service</label>
+              <select id="q-service" name="service" required>
+                <option value="">Choose a service</option>
+                <option value="ac_repair">AC repair</option>
+                <option value="furnace_service">Furnace service</option>
+                <option value="heat_pump">Heat pump</option>
+              </select>
+              <p class="s-error" id="q-error" role="alert" hidden></p>
+              <button type="submit" class="s-submit">Send my quote request</button>
+              <div class="s-thanks" id="thanks" hidden>
+                <h3>Thanks, we got your request.</h3>
+                <p>A technician will call you within 2 hours.</p>
+              </div>
+            </form>
+            <div class="s-faq">
+              <h3>Questions</h3>
+              <details data-q="How fast can you come out?"><summary>How fast can you come out?</summary><p>Same day for most calls before 2pm.</p></details>
+              <details data-q="Do you charge for a quote?"><summary>Do you charge for a quote?</summary><p>No. Quotes are free and come with no obligation.</p></details>
+              <details data-q="Which areas do you cover?"><summary>Which areas do you cover?</summary><p>Larkfield and towns within 25 miles.</p></details>
+            </div>
+            <footer class="s-foot">Sample business for this demo. The name, phone number and prices are made up.</footer>
+          </div>
+            <div class="cookiebar" id="consent" role="dialog" aria-label="Cookie consent">
+              <p>We use cookies to understand how people use this site and to measure our ads.</p>
+              <div><button type="button" class="c-accept" id="accept">Accept all</button><button type="button" class="c-reject" id="reject">Reject</button></div>
+            </div>
+            <button type="button" class="s-chat" id="chat">Chat with us</button>
+            <div class="s-chatbox" id="chatbox" hidden><b>Larkfield team</b><p>Hi! How can we help today?</p><button type="button" id="chatClose" aria-label="Close chat">×</button></div>
+          </div>
+        </div>
+
+        <aside class="inspector" aria-label="Tag inspector">
+          <div class="ins-head">
+            <div>
+              <h2>Tag inspector</h2>
+              <p id="consentState" class="cstate">Consent: denied by default</p>
+            </div>
+            <button type="button" id="clear" class="ghost">Clear</button>
+          </div>
+          <ol id="events" class="events" aria-live="polite"></ol>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TRACKING PLAN -->
+    <section id="p-plan" class="tabpanel" role="tabpanel" aria-labelledby="tab-plan" hidden>
+      <div class="plan-head">
+        <h2>Tracking plan</h2>
+        <p>Every event, when it fires, what it carries, and where it counts. This is the document a client gets before any tag goes live.</p>
+      </div>
+      <div class="card table-card">
+        <table class="plan">
+          <thead><tr><th>Event</th><th>Fires when</th><th>Parameters</th><th>GA4 key event</th><th>Google Ads conversion</th></tr></thead>
+          <tbody>
+            <tr><td><code>page_view</code></td><td>Every page load (Google tag)</td><td>page_location, page_title</td><td>No</td><td>No</td></tr>
+            <tr><td><code>generate_lead</code></td><td>Quote form shows its thank-you state, not on button click</td><td>form_id, service, value, currency</td><td class="yes">Yes</td><td class="yes">Yes, with enhanced conversions</td></tr>
+            <tr><td><code>click_to_call</code></td><td>Click on any <code>tel:</code> link</td><td>link_url, link_location</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><td><code>form_start</code></td><td>First interaction with the quote form</td><td>form_id</td><td>No</td><td>No</td></tr>
+            <tr><td><code>file_download</code></td><td>Click on the price list PDF</td><td>file_name, file_extension, link_url</td><td>No</td><td>No</td></tr>
+            <tr><td><code>chat_open</code></td><td>Chat window opens</td><td>chat_location</td><td>No</td><td>No</td></tr>
+            <tr><td><code>faq_open</code></td><td>A question is expanded</td><td>faq_question</td><td>No</td><td>No</td></tr>
+            <tr><td><code>scroll</code></td><td>90% of the page is scrolled</td><td>percent_scrolled</td><td>No</td><td>No</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="plan-notes">
+        <div class="card">
+          <h3>Rules this setup follows</h3>
+          <ul>
+            <li>GA4 recommended event names where they exist, so reports and audiences work out of the box.</li>
+            <li>No personal data goes to GA4. Only the Google Ads tag reads <code>user_data</code>, and it gets a SHA-256 hash of the email and phone.</li>
+            <li>Consent Mode v2: all four signals start as denied and update from the banner. Before consent, tags send cookieless pings only.</li>
+            <li>Leads count on the thank-you state, so failed or blocked submissions are never counted.</li>
+            <li>Business Profile links carry UTM tags, so map clicks show as their own channel.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>How it is checked before launch</h3>
+          <ul>
+            <li>Every trigger tested in Tag Manager preview mode and GA4 DebugView.</li>
+            <li>One lead per submission: no double firing on resubmit or page reload.</li>
+            <li>Google Ads conversion diagnostics show enhanced conversions as active.</li>
+            <li>Key events and conversion values match the plan above.</li>
+            <li>A short handover note lists every tag, trigger and variable.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORT -->
+    <section id="p-report" class="tabpanel" role="tabpanel" aria-labelledby="tab-report" hidden>
+      <div class="plan-head">
+        <h2>Lead report</h2>
+        <p>The kind of Looker Studio page the client opens each week. Sample data for the last 28 days, so the numbers are made up.</p>
+      </div>
+      <div class="kpis">
+        <div class="stat"><span>Sessions</span><b>4,812</b></div>
+        <div class="stat"><span>Quote form leads</span><b>163</b></div>
+        <div class="stat"><span>Calls from the site</span><b>97</b></div>
+        <div class="stat"><span>Conversion rate</span><b>5.4%</b><small>Leads and calls per session</small></div>
+      </div>
+      <div class="charts">
+        <figure class="card chart-card">
+          <figcaption><h3>From visit to lead</h3><p>Sessions that reached each step</p></figcaption>
+          <div class="chart" id="funnel"></div>
+          <details class="tbl"><summary>Show as table</summary><div id="funnel-table"></div></details>
+        </figure>
+        <figure class="card chart-card">
+          <figcaption><h3>Leads by channel</h3><p>Custom channel group with Business Profile split out</p></figcaption>
+          <div class="chart" id="channels"></div>
+          <details class="tbl"><summary>Show as table</summary><div id="channels-table"></div></details>
+        </figure>
+        <figure class="card chart-card wide">
+          <figcaption><h3>Quote form leads per day</h3><p>Nov 10 to Dec 7, 2026</p></figcaption>
+          <div class="chart" id="daily"></div>
+          <details class="tbl"><summary>Show as table</summary><div id="daily-table"></div></details>
+        </figure>
+      </div>
+      <div class="tooltip" id="tip" role="status" hidden></div>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <p>Built by Vaibhav Kumar. Plain HTML, CSS and JavaScript, no tracking on this page. The business and all numbers are made up.</p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
